@@ -10,7 +10,7 @@ Continue in the existing repository:
 - GitHub: `https://github.com/jeremymac904/RCRE-Demo`
 - Canonical application: `apps/rcre-demo`
 - Current production-readiness branch: `work/rcre-production-readiness`
-- Branch head at handoff: `c5c14cf95e0b335e61d880b05cc9baf5ddf0c775`
+- Production-readiness implementation head before this handoff document: `c5c14cf95e0b335e61d880b05cc9baf5ddf0c775`
 - Production-readiness PR: `https://github.com/jeremymac904/RCRE-Demo/pull/2`
 
 Do not create another RCRE application. Before editing, read `CLAUDE.md`, `GOVERNANCE.md`, `CODEX_RCRE_COMPLETE_BUILD_MANDATE.md`, the current production gap ledger, and this handoff. Then fetch current GitHub state; this handoff is dated and can become stale.
@@ -19,7 +19,7 @@ The expected LegendsOS path, `/Volumes/LegendsOS/Jeremy's_2026_Master_Build_Fold
 
 ## GitHub and deployment state
 
-At verification time:
+At verification time, before the handoff-only commit:
 
 | Item | Verified state |
 |---|---|
