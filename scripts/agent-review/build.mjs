@@ -66,7 +66,7 @@ const lender = '<section class="hero"><div class="copy"><p class="eyebrow">Mortg
 const bodies={home,buy,sell,area,about,contact:contactPage,'get-pre-approved':lender}
 function header(active) {
  const monogram=p.first[0]+p.name.split(' ').at(-1)[0]
- return '<header><div class="shell top">'+to('home','<span class="monogram" aria-hidden="true">'+monogram+'</span><span><b>'+p.name+'</b><small>'+p.broker+'</small></span>','brand')+'<nav class="desktop" aria-label="Main">'+nav(active)+'</nav><details class="mobile"><summary>Menu</summary><nav aria-label="Mobile">'+nav(active)+'</nav></details></div></header>'
+ return '<header><div class="shell top">'+to('home','<span class="monogram" aria-hidden="true">'+monogram+'</span><span><b>'+p.name+'</b><small>'+p.broker+'</small></span>','brand')+'<nav class="desktop" aria-label="Main">'+nav(active)+'</nav>'+to('get-pre-approved','Get Pre-Approved','mobile-approval pill')+'<details class="mobile"><summary>Menu</summary><nav aria-label="Mobile">'+nav(active)+'</nav></details></div></header>'
 }
 const footer='<footer><div class="shell"><span>'+p.name+' · '+p.broker+'<br>'+p.license+'</span><span>'+tel+' · '+email+'<br>Equal Housing Opportunity · Agent campaign scenes are AI illustrations.</span></div></footer>'
 function document(title,content,styles) {
