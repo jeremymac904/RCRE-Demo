@@ -15,7 +15,7 @@ Continue in the existing repository:
 
 Do not create another RCRE application. Before editing, read `CLAUDE.md`, `GOVERNANCE.md`, `CODEX_RCRE_COMPLETE_BUILD_MANDATE.md`, the current production gap ledger, and this handoff. Then fetch current GitHub state; this handoff is dated and can become stale.
 
-The expected LegendsOS path, `/Volumes/LegendsOS/Jeremy's_2026_Master_Build_Folder/RCRE`, was not mounted in this session (`/Volumes/LegendsOS` was absent). Work therefore continued from the explicitly authorized temporary GitHub checkout. Its absolute path is session-specific and deliberately omitted from this public repository document. GitHub is durable. At the start of this handoff, the clone’s 1,232 files matched the remote production-readiness branch and the checkout was synchronized. The only new work in this handoff is this document and its commit.
+The expected LegendsOS path, `/Volumes/LegendsOS/Jeremy's_2026_Master_Build_Folder/RCRE`, was not mounted in this session (`/Volumes/LegendsOS` was absent). Work therefore continued from the explicitly authorized temporary GitHub checkout. Its absolute path is session-specific and deliberately omitted from this public repository document. GitHub is durable. At the start of this handoff, the clone’s 1,232 files matched the remote production-readiness branch and the checkout was synchronized. The only content added after implementation head `c5c14cf` is this handoff document; the commits after that head are documentation-only.
 
 ## GitHub and deployment state
 
