@@ -79,3 +79,10 @@ footer .shell { display:flex; justify-content:space-between; flex-wrap:wrap; gap
  .lender-inner div { flex:1 1 65%; }.section { padding-block: 3rem; }
 }
 @media(prefers-reduced-motion:reduce) { html {scroll-behavior:auto;} * {transition:none!important;} }
+.mobile-approval { display:none; }
+@media(max-width:900px) {
+ .top { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.45rem .7rem; }
+ .top .brand { grid-column:1; grid-row:1; }
+ .top .mobile { grid-column:2; grid-row:1; justify-self:end; }
+ .mobile-approval { display:inline-flex; width:max-content; grid-column:1 / -1; padding:.35rem .95rem; min-height:36px; font-size:.8rem; }
+}
