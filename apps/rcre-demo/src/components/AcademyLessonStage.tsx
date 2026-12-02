@@ -1,4 +1,5 @@
 import { AcademyVideo } from './AcademyVideo'
+import { AcademyYouTube } from './AcademyYouTube'
 import { formatDuration, playableVideo, publicAsset, type AcademyLesson } from '@/lib/academy'
 
 /**
@@ -29,7 +30,21 @@ export function AcademyLessonStage({ lesson }: { lesson: AcademyLesson }) {
   const video = playableVideo(lesson)
   const card = publicAsset(lesson.image)
 
-  if (video) {
+  if (video?.kind === 'youtube') {
+    const duration = formatDuration(video.seconds)
+    return (
+      <figure className="overflow-hidden rounded-panel border border-hair bg-ink-sunken">
+        <AcademyYouTube title={lesson.title} embedSrc={video.embedSrc} />
+        <figcaption className="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-hair px-5 py-3 text-label text-chalk-faint">
+          <span>Recorded session</span>
+          {duration && <span aria-hidden>·</span>}
+          {duration && <span>{duration}</span>}
+        </figcaption>
+      </figure>
+    )
+  }
+
+  if (video?.kind === 'file') {
     const duration = formatDuration(video.seconds)
 
     return (
@@ -37,7 +52,7 @@ export function AcademyLessonStage({ lesson }: { lesson: AcademyLesson }) {
         {/* No autoplay, ever. An agent opening a lesson at a desk beside a
             client should not have sound start on its own. `preload="metadata"`
             for the same reason a 77MB file should not download itself. */}
-        <AcademyVideo lessonId={lesson.id} {...video} />
+        <AcademyVideo lessonId={lesson.id} src={video.src} poster={video.poster} captions={video.captions} />
         {(duration || video.captions) && (
           <figcaption className="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-hair px-5 py-3 text-label text-chalk-faint">
             {duration && <span>{duration}</span>}

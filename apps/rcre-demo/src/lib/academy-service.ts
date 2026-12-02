@@ -47,7 +47,16 @@ export function manageAcademy(a:PlatformActor,b:Record<string,unknown>) {
 
 export function assignmentMatches(a:PlatformActor,r:Assignment){return r.organizationId===a.organizationId&&!r.exemptions.includes(a.id)&&(r.targetType==='all'||(r.targetType==='lead_source'&&readRecords<{organizationId:string;ownerId:string;source:string}>('contacts').some(c=>c.organizationId===a.organizationId&&c.ownerId===a.id&&c.source===r.target))||({agent:a.id,role:a.role,market:a.market,office:a.officeId,team:a.teamId} as Record<string,string>)[r.targetType]===r.target)}
 export const defaultCategories=['General Discussion','AI Questions','Lead Follow Up','Marketing','Listings','AI Tools','Wins','Training','RCRE Updates']
-export function academyConfig(org='rcre-local'){return getRecord<{id:string;categories:string[];order:string[]}>('academy_config',org)??{id:org,categories:defaultCategories,order:academy.courses.map(c=>c.id)}}
+export function academyConfig(org='rcre-local'){
+  const catalogIds=academy.courses.map(c=>c.id)
+  const saved=getRecord<{id:string;categories:string[];order:string[]}>('academy_config',org)
+  if(!saved) return {id:org,categories:defaultCategories,order:catalogIds}
+  // A catalog order saved before a course was added must still list that course.
+  // Unknown or duplicate ids are dropped; new catalog ids are appended, so the
+  // Classroom keeps showing every imported course to signed-in agents.
+  const known=saved.order.filter((id,index,all)=>catalogIds.includes(id)&&all.indexOf(id)===index)
+  return {...saved,order:[...known,...catalogIds.filter(id=>!known.includes(id))]}
+}
 export function publicCourseAllowed(courseId:string,organizationId='rcre-local'){return academy.courses.some(c=>c.id===courseId&&c.publicPreview)&&getRecord<CoursePolicy>('academy_policy',`${organizationId}:${courseId}`)?.publicPreview===true}
 
 export function visibleAcademyCourses(a:PlatformActor){const progress=progressFor(a);return readRecords<AcademyDraft>('academy_course').filter(c=>c.organizationId===a.organizationId&&(academyManager(a)||(c.status==='published'&&courseAllowed(a,c.id)&&(!c.prerequisite||academy.lessons.filter(l=>l.courseId===c.prerequisite).every(l=>progress.completedLessonIds.includes(l.id)))))).sort((x,y)=>x.order-y.order).map(c=>academyManager(a)?c:{...c,revisions:[]})}

@@ -16,7 +16,13 @@
  * Video: the workspace README says nothing has been recorded or rendered. That
  * is true of 179 of the 181 lessons. Two lessons in Course 1 DO have finished
  * renders with captions under `Course Production/Course_01/.../Final/`, and
- * those two are the only lessons marked 'ready'. No other lesson gets a player.
+ * those two are the only imported lessons marked 'ready'. No other imported
+ * lesson gets a player.
+ *
+ * Course c15 is not part of that import. It is the RCRE live-session catalog:
+ * ten unlisted YouTube lessons for signed-in agents (`publicPreview: false`).
+ * Each lesson stores a YouTube id. Playback uses the youtube-nocookie embed.
+ * Those lessons are not files under training-assets/protected.
  */
 
 import type { AcademyIndex, AcademyProgress } from './academy-types'
@@ -218,6 +224,18 @@ export const academy: AcademyIndex = {
       resourceCount: 2,
       publicPreview: true,
       sourcePath: 'AI_Advantage_RE_Agents_Master_Package/00_Master_Curriculum · 14_AI_Advantage_Elite_Preview',
+    },
+    {
+      id: 'c15',
+      order: 15,
+      title: 'AI Training for Real Estate Agents: RCRE Live Sessions',
+      slug: 'ai-training-for-real-estate-agents-rcre-live-sessions',
+      description: 'Recorded live AI trainings for River City agents, broken into short lessons plus the full Nov 25 replay.',
+      level: 'Practitioner',
+      lessonCount: 10,
+      promptCount: 0,
+      resourceCount: 0,
+      publicPreview: false,
     },
   ],
   lessons: [
@@ -2793,14 +2811,124 @@ export const academy: AcademyIndex = {
       promptCount: 0,
       sourcePath: 'AI_Advantage_RE_Agents_Master_Package/00_Master_Curriculum · 14_AI_Advantage_Elite_Preview / Lesson 9',
     },
+    {
+      id: 'c15-l01',
+      courseId: 'c15',
+      order: 1,
+      title: 'Build an AI-Assisted Real Estate Pipeline Tracker',
+      description: 'Build an AI-assisted pipeline tracker that follows a real estate lead from first contact through the next action.',
+      status: 'ready',
+      resources: [],
+      promptCount: 0,
+      video: { youtubeId: 'hitq02O69Zc' },
+    },
+    {
+      id: 'c15-l02',
+      courseId: 'c15',
+      order: 2,
+      title: 'Turn Local Market Research into a NotebookLM Guide',
+      description: 'Turn local market research into a NotebookLM guide agents can ask questions of.',
+      status: 'ready',
+      resources: [],
+      promptCount: 0,
+      video: { youtubeId: 'KAyoaB1QtAA' },
+    },
+    {
+      id: 'c15-l03',
+      courseId: 'c15',
+      order: 3,
+      title: 'Set Up Muse and Connect Your Everyday Tools',
+      description: 'Set up Muse and connect the everyday tools used in a real estate business.',
+      status: 'ready',
+      resources: [],
+      promptCount: 0,
+      video: { youtubeId: 'ouvkzj-o56w' },
+    },
+    {
+      id: 'c15-l04',
+      courseId: 'c15',
+      order: 4,
+      title: 'Personalize Your AI Assistant and Character Reference',
+      description: 'Personalize an AI assistant and set a character reference so later work stays consistent.',
+      status: 'ready',
+      resources: [],
+      promptCount: 0,
+      video: { youtubeId: 'ksHGPu5KCrE' },
+    },
+    {
+      id: 'c15-l05',
+      courseId: 'c15',
+      order: 5,
+      title: 'Set Up ChatGPT for Your Real Estate Business',
+      description: 'Set up ChatGPT for day-to-day real estate work.',
+      status: 'ready',
+      resources: [],
+      promptCount: 0,
+      video: { youtubeId: '3B3wPn8pJSI' },
+    },
+    {
+      id: 'c15-l06',
+      courseId: 'c15',
+      order: 6,
+      title: 'Build a Listing Presentation with ChatGPT',
+      description: 'Build a listing presentation with ChatGPT from the property facts you supply.',
+      status: 'ready',
+      resources: [],
+      promptCount: 0,
+      video: { youtubeId: 'Xqoj4MOJi5I' },
+    },
+    {
+      id: 'c15-l07',
+      courseId: 'c15',
+      order: 7,
+      title: 'Set Up a Batch of Real Estate Videos in HeyGen',
+      description: 'Set up a batch of real estate videos in HeyGen.',
+      status: 'ready',
+      resources: [],
+      promptCount: 0,
+      video: { youtubeId: 'JBythfghmnU' },
+    },
+    {
+      id: 'c15-l08',
+      courseId: 'c15',
+      order: 8,
+      title: 'Make and Revise a Buyer Carousel with Muse',
+      description: 'Make a buyer carousel in Muse and revise it.',
+      status: 'ready',
+      resources: [],
+      promptCount: 0,
+      video: { youtubeId: 'D6ludeSFypI' },
+    },
+    {
+      id: 'c15-l09',
+      courseId: 'c15',
+      order: 9,
+      title: 'Use a Reference Video to Develop an Original Reel',
+      description: 'Use a reference video to develop an original reel.',
+      status: 'ready',
+      resources: [],
+      promptCount: 0,
+      video: { youtubeId: 'oGIx-XePG4Y' },
+    },
+    {
+      id: 'c15-l10',
+      courseId: 'c15',
+      order: 10,
+      title: 'Full Replay: AI Training for Real Estate Agents (Nov 25)',
+      description: 'The full November 25 replay of the live AI training for River City agents.',
+      status: 'ready',
+      resources: [],
+      promptCount: 0,
+      video: { youtubeId: 'y3k5UVZGbCo' },
+    },
   ],
   totals: {
-    courses: 14,
-    lessons: 181,
+    courses: 15,
+    lessons: 191,
     prompts: 220,
     handouts: 29,
     downloads: 16,
-    lessonsWithVideo: 2,
+    lessonsWithVideo: 12,
   },
 }
 

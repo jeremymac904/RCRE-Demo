@@ -98,14 +98,31 @@ const publicFileExists = (href: string): boolean => {
   return existsSync(academyAssetPath(rel))
 }
 
-/** A lesson is playable only when the curriculum says it is finished, a video
- *  is attached, AND the file is really there. Any one of those missing means
- *  in-production, which is an honest state rather than a broken one. */
+/** YouTube ids are 11 characters. Anything else is refused so a lesson cannot
+ *  become an arbitrary iframe. The privacy-enhanced host is fixed here. */
+const YOUTUBE_ID = /^[A-Za-z0-9_-]{11}$/
+
+export const youtubeEmbedSrc = (youtubeId: string): string | undefined =>
+  YOUTUBE_ID.test(youtubeId)
+    ? `https://www.youtube-nocookie.com/embed/${youtubeId}?rel=0`
+    : undefined
+
+/** A lesson is playable only when the curriculum says it is finished and a
+ *  real video is attached. A local file must also be on disk. A YouTube lesson
+ *  is playable only with a valid id, and it never goes through the protected
+ *  media API. Anything else stays in-production rather than rendering a broken
+ *  player. */
 export const playableVideo = (lesson: AcademyLesson) => {
   if (lesson.status !== 'ready' || !lesson.video) return undefined
-  if (!publicFileExists(lesson.video.src)) return undefined
-  const { src, poster, captions, seconds } = lesson.video
+  const { src, poster, captions, seconds, youtubeId } = lesson.video
+  if (youtubeId) {
+    const embedSrc = youtubeEmbedSrc(youtubeId)
+    if (!embedSrc) return undefined
+    return { kind: 'youtube' as const, embedSrc, seconds }
+  }
+  if (!src || !publicFileExists(src)) return undefined
   return {
+    kind: 'file' as const,
     src: protectedHref(src),
     poster: poster && publicFileExists(poster) ? poster : undefined,
     captions: captions && publicFileExists(captions) ? protectedHref(captions) : undefined,
