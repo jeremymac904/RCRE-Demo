@@ -41,8 +41,13 @@ export interface AcademyLesson {
   /** Jeremy's own words, from the approved curriculum. Not rewritten. */
   description: string
   status: LessonStatus
-  /** Present only when a real video file was copied in. */
-  video?: { src: string; poster?: string; captions?: string; seconds?: number }
+  /**
+   * Present only when a real video exists.
+   * A protected MP4 uses `src` (served by the authenticated media API).
+   * An unlisted YouTube lesson uses `youtubeId` only — the nocookie embed URL
+   * is built in code and is never a stored raw URL or a media-API path.
+   */
+  video?: { src?: string; poster?: string; captions?: string; seconds?: number; youtubeId?: string }
   /** Lesson card artwork, where one exists. */
   image?: string
   resources: AcademyResource[]
